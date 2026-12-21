@@ -15,7 +15,7 @@ SKILL_FILES = (
     "SKILL.md", "config.json", "references/protocol.md",
     "references/importing.md", "references/reading.md", "references/reading-companion.md",
     "references/epub-selection.md", "references/readpilot.md", "references/statistics.md",
-    "references/annotations.md", "scripts/request.py", "scripts/export.py",
+    "references/annotations.md", "scripts/request.py", "scripts/rss.py", "scripts/export.py",
     "scripts/epub_select.py", "scripts/readpilot_validate.py", "scripts/youtube_subtitles.py",
 )
 TARGETS = ("skill", "workbuddy")

@@ -1,13 +1,13 @@
 ---
 name: wordtower
-description: 词塔（WordTower，也称 wordtower）的官方学习 Skill。用于导入文本、EPUB 或 YouTube 视频与带时间戳字幕（SRT/VTT/JSON）、将文章和视频导入自建合集、筛选章节、从已读位置接着读和讨论、查询阅读历史和生词、导出统计或笔记、将讨论写回笔记和高亮、保存个人 ReadPilot 讲解。
-version: "0.8.0"
+description: 词塔（WordTower，也称 wordtower）的官方学习 Skill。用于订阅公开播客 RSS、导入文本、EPUB 或 YouTube 视频与带时间戳字幕（SRT/VTT/JSON）、将文章和视频导入自建合集、筛选章节、从已读位置接着读和讨论、查询阅读历史和生词、导出统计或笔记、将讨论写回笔记和高亮、保存个人 ReadPilot 讲解。
+version: "0.9.0"
 display_name: 词塔
 display_name_en: WordTower
-description_zh: 连接词塔，导入英文文本、EPUB 和 YouTube 字幕，查询阅读进度与生词，导出学习统计和笔记，将讨论写回笔记或生成个人 ReadPilot 讲解。
-description_en: Connect to WordTower to import English texts, EPUB books and YouTube subtitles, check reading progress and vocabulary, export learning statistics and notes, and save discussions as notes or personal ReadPilot guides.
+description_zh: 连接词塔，订阅公开播客 RSS，导入英文文本、EPUB 和 YouTube 字幕，查询阅读进度与生词，导出学习统计和笔记，将讨论写回笔记或生成个人 ReadPilot 讲解。
+description_en: Connect to WordTower to subscribe to public podcasts, import English texts, EPUB books and YouTube subtitles, check reading progress and vocabulary, export learning statistics and notes, and save discussions as notes or personal ReadPilot guides.
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # 词塔（WordTower）学习助手
@@ -18,6 +18,7 @@ metadata:
 
 | 任务 | 文档 |
 | --- | --- |
+| 用公开 RSS 或 EngCraft 推荐订阅播客、查询我的订阅 | [播客订阅](references/importing.md#播客订阅) |
 | 自动导入文本/TXT/EPUB、查看额度与每日文件次数、查询任务状态 | [导入](references/importing.md) |
 | 获取单个 YouTube 视频自带字幕并导入视频课程，支持 JSON3 逐词时间及 SRT、VTT、JSON | [导入](references/importing.md#youtube-视频与带时间戳字幕) |
 | 把一批文章或 YouTube 视频导入已有的手动合集，或新建一个合集后导入 | [导入到手动合集](references/importing.md#导入到手动合集) |

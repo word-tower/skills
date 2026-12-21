@@ -4,7 +4,7 @@
 
 <h1 align="center">词塔 WordTower Skills</h1>
 
-[词塔 Skill](skills/wordtower/SKILL.md) 可以导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
+[词塔 Skill](skills/wordtower/SKILL.md) 可以通过公开 RSS 或 EngCraft 推荐订阅播客、导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
 
 ## 快速开始
 

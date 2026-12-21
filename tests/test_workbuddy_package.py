@@ -25,7 +25,8 @@ class WorkBuddyPackageTests(unittest.TestCase):
         package = self.directory / "connector.zip"
         self.assertEqual(builder.build(package), "0.1.4")
         with zipfile.ZipFile(package) as archive:
-            self.assertEqual(len(archive.namelist()), 19)
+            self.assertIn("skills/wordtower/scripts/rss.py", archive.namelist())
+            self.assertEqual(len(archive.namelist()), 20)
             archive.extractall(self.directory)
         self.skill = self.directory / "skills/wordtower"
 
