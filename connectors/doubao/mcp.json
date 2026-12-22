@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wordtower": {
+      "type": "streamable-http",
+      "url": "https://api.wordtower.cn/api/agent/v1/mcp"
+    }
+  }
+}

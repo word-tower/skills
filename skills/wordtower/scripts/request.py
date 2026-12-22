@@ -7,10 +7,11 @@ import json
 import os
 from pathlib import Path
 import re
+import secrets
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 
@@ -166,12 +167,33 @@ def read_subtitles(path):
     return cues
 
 
+def bilibili_request(source, title=None):
+    """Only send BV and part. Never forward share parameters, credentials or CDN URLs."""
+    raw = source.strip()
+    if re.fullmatch(r"BV[A-Za-z0-9]{10}", raw):
+        raw = "https://www.bilibili.com/video/" + raw
+    parts = urlsplit(raw)
+    match = re.fullmatch(r"/video/(BV[A-Za-z0-9]{10})/?", parts.path)
+    if (not match or parts.scheme not in {"https", "http"} or
+            parts.netloc.lower() not in {"www.bilibili.com", "bilibili.com", "m.bilibili.com"}):
+        raise ValueError("Use a Bilibili BV ID or the full video link.")
+    pages = parse_qs(parts.query, keep_blank_values=True).get("p", ["1"])
+    if len(pages) != 1 or not re.fullmatch(r"[1-9][0-9]{0,4}", pages[0]) or int(pages[0]) > 10000:
+        raise ValueError("Invalid video part.")
+    data = {"api_name": "/imports/bilibili", "bvid": match[1],
+            "page": int(pages[0]), "idempotency_key": secrets.token_hex(16)}
+    if title and title.strip():
+        data["title"] = title.strip()[:255]
+    return data
+
+
 def main():
     parser = argparse.ArgumentParser(description="Call Words using the official package configuration")
     parser.add_argument("request_file", nargs="?", help="JSON request file, without credentials")
     parser.add_argument("--text", type=Path, help="UTF-8 plaintext file to preview")
     parser.add_argument("--epub", type=Path, help="EPUB file to upload and preview")
     parser.add_argument("--subtitles", type=Path, help="SRT, VTT, JSON or YouTube JSON3 subtitles")
+    parser.add_argument("--bilibili", help="Save one BV video for later transcription in the App or PC Web")
     parser.add_argument("--youtube", help="YouTube video URL for the subtitles")
     parser.add_argument("--title", help="Title for a file import")
     destination = parser.add_mutually_exclusive_group()
@@ -181,8 +203,8 @@ def main():
     parser.add_argument("--upload-response", type=Path, help="MCP signed upload response; upload EPUB without an API Key")
     parser.add_argument("--expected-sha256", help="Original EPUB hash from the upload request")
     args = parser.parse_args()
-    if sum(bool(value) for value in (args.request_file, args.text, args.epub, args.subtitles)) != 1:
-        parser.error("choose one JSON request, --text, --epub or --subtitles")
+    if sum(bool(value) for value in (args.request_file, args.text, args.epub, args.subtitles, args.bilibili)) != 1:
+        parser.error("choose one JSON request, --text, --epub, --bilibili or --subtitles")
     if bool(args.youtube) != bool(args.subtitles):
         parser.error("--youtube and --subtitles must be used together")
     if args.upload_response and (not args.epub or args.prepare_only or not args.expected_sha256):
@@ -211,7 +233,12 @@ def main():
         else:
             result = epub_preview(args.epub, args.title, load_config())
     else:
-        if args.subtitles:
+        if args.bilibili:
+            try:
+                payload = bilibili_request(args.bilibili, args.title)
+            except ValueError:
+                parser.error("请提供 BV 号或完整 B 站视频链接，需要指定分 P 时保留 ?p=序号")
+        elif args.subtitles:
             payload = {"api_name": "/imports/youtube/preview", "title": args.title or args.subtitles.stem,
                        "url": args.youtube, "subtitles": read_subtitles(args.subtitles)}
         elif args.text:
@@ -230,7 +257,18 @@ def main():
             payload["collection_id"] = args.collection_id
         if args.new_collection_title is not None:
             payload["new_collection_title"] = args.new_collection_title
-        result = payload if args.prepare_only else call(payload, load_config())
+        if args.bilibili and not args.prepare_only:
+            config = load_config()
+            operations = call({"api_name": "/_list"}, config)["data"]["operations"]
+            if not any(item["api_name"] == payload["api_name"] for item in operations):
+                raise SystemExit("词塔连接暂不支持 B 站视频导入，请检查版本和导入课程权限。")
+            try:
+                result = call(payload, config)
+            except (OSError, URLError, json.JSONDecodeError):
+                print(json.dumps({"result": "unknown", "retry": payload}, ensure_ascii=False), file=sys.stderr)
+                raise SystemExit(1) from None
+        else:
+            result = payload if args.prepare_only else call(payload, load_config())
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

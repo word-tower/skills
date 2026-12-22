@@ -1,0 +1,18 @@
+{
+  "credentials": [
+    {
+      "id": "apiKey",
+      "label": "词塔 API Key",
+      "description": "在词塔 App 的「账户 → 词塔 Skill」创建个人连接，按需要授权后复制 Key。仅填写 Key 本身，不加 Bearer 前缀。",
+      "required": true,
+      "secret": true
+    }
+  ],
+  "injections": [
+    {
+      "target": "header",
+      "name": "Authorization",
+      "value": "Bearer ${apiKey}"
+    }
+  ]
+}

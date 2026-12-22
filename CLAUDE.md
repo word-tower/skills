@@ -9,6 +9,7 @@
 - `connectors/workbuddy/` 只维护渠道元信息、图标、凭证表单和 MCP 协议，入口 SKILL.md 从公共源码生成。旧 build.py 是兼容入口。
 - `.claude/skills/release-skills/` 是仓库维护 Skill，标记为 internal，不加入用户 ZIP，也不加入插件的公共 skills/ 目录。
 - `scripts/build.py` 只生成通用 Skill 和 WorkBuddy 两类 ZIP。Claude Code 使用插件市场，Codex 使用通用 Skill；MCP 示例在 docs/clients.md，不生成专用 ZIP。
+- `connectors/doubao/` 按普通 Plugin 官方规范生成 plugin.json、mcp.json 和 com.doubao 静态凭据输入扩展，用户自行填 Key，不要求 OAuth 网页。`--target doubao` 显式构建，本地脚本只准备/上传/导出；真实授权和兼容性待客户端验证，不加入默认 --all/Release，不套用应用插件 Manifest/登录规范。
 - 普通 Skill 默认通过 JSON 网关调用，WorkBuddy 通过已部署的 MCP 服务调用。公开仓库不放后端服务代码、运维说明或凭据。
 
 ## 修改规则

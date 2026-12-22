@@ -1,0 +1,25 @@
+{
+  "name": "wordtower",
+  "version": "0.1.0",
+  "description": "Connect WordTower for English reading, learning data, notes, imports and personal guides.",
+  "extensions": {
+    "com.doubao": {
+      "displayName": {"zh": "词塔英语", "en": "WordTower"},
+      "displayDescription": {
+        "zh": "查询词塔阅读位置、生词、学习统计和笔记，导入英语学习材料，保存个人讲解。",
+        "en": "Read WordTower progress, vocabulary, statistics and notes; import learning material and save personal guides."
+      },
+      "icon": "./com.doubao/assets/icon.png",
+      "mcpServers": {
+        "wordtower": {
+          "displayName": {"zh": "词塔学习服务", "en": "WordTower Learning Service"},
+          "displayDescription": {
+            "zh": "按用户授权访问词塔学习数据，执行课程导入、笔记新增和个人 ReadPilot 讲解保存。",
+            "en": "Access authorized learning data and perform course imports, note creation and personal ReadPilot saves."
+          },
+          "icon": "./com.doubao/assets/icon.png"
+        }
+      }
+    }
+  }
+}

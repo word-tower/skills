@@ -88,7 +88,7 @@ python3 scripts/build.py --check
 python3 scripts/build.py --all
 ```
 
-也支持 `--target skill|workbuddy`，单目标可带 `--output /tmp/package.zip`，或用 `--output-dir` 指定输出目录。默认产物在被 Git 忽略的 `dist/`，不会安装客户端、写入用户配置、读取 Key 或调用线上接口。所有 ZIP 按白名单打包，排除缓存、IDE 文件和仓库历史。
+默认发布目标支持 `--target skill|workbuddy`，单目标可带 `--output /tmp/package.zip`，或用 `--output-dir` 指定输出目录。默认产物在被 Git 忽略的 `dist/`，不会安装客户端、写入用户配置、读取 Key 或调用线上接口。所有 ZIP 按白名单打包，排除缓存、IDE 文件和仓库历史。
 
 - Skill 和插件版本以公共 SKILL.md 为准，plugin.json 必须同步；校验会阻止版本不一致的构建。
 - WorkBuddy 版本在 connector-meta.json 中维护，生成的 Skill 入口使用该渠道版本。
@@ -101,3 +101,9 @@ python3 scripts/build.py --all
 ## 仓库维护
 
 维护者使用根目录 CLAUDE.md 和项目 `/release-skills` 整理发布；`/release-skills --dry-run` 只预览计划。发布 Skill 在 `.claude/skills/` 下标记为 internal，不属于用户安装内容。版本变更记录见[CHANGELOG.md](../CHANGELOG.md)。
+
+## 豆包工作 Plugin（待平台实测）
+
+使用普通 Plugin 包含远程 MCP、Skill 和 com.doubao 静态凭据扩展。用户在豆包为词塔提供的敏感输入框填写个人 API Key，豆包管理并注入 MCP Header；这一路线不要求 OAuth 网页。工具权限、撤销和额度继续由词塔校验。本地 Python 用于文件准备、选章、字幕、签名上传及导出，不读取连接器凭据。
+
+`python3 scripts/build.py --target doubao` 生成完整 Plugin ZIP，包含 plugin.json、mcp.json、com.doubao/auth/wordtower.json 和 skills/wordtower。默认 --all 与 Release 不包含此目标，待平台实测。普通 Plugin 与 dbx 应用插件工程分开，详见[官方依据与使用步骤](../connectors/doubao/README.md)。

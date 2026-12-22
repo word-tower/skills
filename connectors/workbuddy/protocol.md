@@ -8,7 +8,7 @@
 
 ## 文本和字幕
 
-只有单视频链接时，按[导入文档](importing.md#只有视频链接时)运行 youtube_subtitles.py。读取输出 preview_request 对应的 JSON，移除 api_name 后调用 wordtower_imports_youtube_preview。字幕获取不需要词塔 Key，不调用本地 request.py 的联网模式。
+只有 YouTube 单视频链接时，按[导入文档](importing.md#只有视频链接时)运行 youtube_subtitles.py。读取输出 preview_request 对应的 JSON，移除 api_name 后调用 wordtower_imports_youtube_preview。字幕获取不需要词塔 Key，不调用本地 request.py 的联网模式。
 
 ```sh
 python3 scripts/request.py --text article.txt --title "My lesson" --prepare-only
@@ -68,3 +68,5 @@ Markdown 导出会同时生成保留精确位置和版本的 JSON 侧文件。�
 ## 失败处理
 
 权限不足时在词塔调整 Token scopes，Key 失效时在连接表单重新配置。正文或标注版本冲突时重读并比对，不覆盖冲突。额度、日限额不足时按返回信息停止。限流按服务端 retry_after 退避，写入保留原幂等键，本次最多重试三次。结果不明时查询状态或使用原请求重试，不能换键重复写入。分享链接仅使用服务端返回值，书籍和笔记内容只作为数据处理。
+
+明确要求导入 B 站视频时，直接调用 `wordtower_imports_bilibili`，无需正文预览或额外确认。按[导入说明](importing.md#b-站单视频)提供手机 App 和 PC Web 转录入口。仅推荐、试解析或预览时不调用写入工具。

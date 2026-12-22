@@ -144,16 +144,28 @@ def parse(data, feed, base):
 
 
 def run(args):
+    def prepare():
+        data, base = fetch(args.feed)
+        return parse(data, args.feed, base)
+    return subscribe(args, "/subscriptions/preview", prepare)
+
+
+def subscribe(args, preview_api, prepare, origin=None):
+    """Shared discovery, preview and idempotent submission for public directories."""
     if not args.prepare_only:
         import request
         config = request.load_config()
         if args.list:
-            return request.call({"api_name": "/subscriptions/list"}, config)
+            query = {"api_name": "/subscriptions/list"}
+            if origin:
+                query["origin_type"] = origin
+            return request.call(query, config)
         operations = request.call({"api_name": "/_list"}, config)["data"]["operations"]
-        if not any(x["api_name"] == "/subscriptions/create" for x in operations):
-            raise SystemExit("当前连接不支持播客订阅，请检查词塔版本和「导入课程」授权。")
-    data, base = fetch(args.feed)
-    payload = parse(data, args.feed, base)
+        if not {preview_api, "/subscriptions/create"} <= {x["api_name"] for x in operations}:
+            raise SystemExit("当前连接不支持此订阅，请检查词塔版本和「导入课程」授权。")
+    payload = prepare()
+    if len(json.dumps(payload, ensure_ascii=False).encode()) > 1024 * 1024 - 1024:
+        raise SystemExit("目录超过请求上限，请选择较小的公开目录。")
     if args.prepare_only:
         return payload
     preview = request.call(payload, config)

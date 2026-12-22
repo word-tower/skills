@@ -4,7 +4,7 @@
 
 <h1 align="center">词塔 WordTower Skills</h1>
 
-[词塔 Skill](skills/wordtower/SKILL.md) 可以通过公开 RSS 或 EngCraft 推荐订阅播客、导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
+[词塔 Skill](skills/wordtower/SKILL.md) 可以从 EngCraft 推荐或直接通过公开 RSS、YouTube 频道和播放列表链接订阅（只保存目录，选集后才入课）、导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
 
 ## 快速开始
 
@@ -51,6 +51,8 @@ YouTube 导入可说「把这个 YouTube 视频和这份 VTT 字幕导入词塔�
 
 WorkBuddy 可使用带 API Key 输入表单的词塔 MCP 连接器，安装与连接方法见 [WorkBuddy 连接教程](connectors/workbuddy/README.md)。
 
+[B 站单视频](skills/wordtower/references/importing.md#b-站单视频)支持直接保存为待转录课程，随后在手机 App 或 PC Web 选择视频并转录。
+
 单个 YouTube 链接可由包内 `youtube_subtitles.py` 获取自带字幕并保留源字幕的词时间；需要 Python 3 和可访问 YouTube 的网络，无需 yt-dlp 或其他 Skill。无字幕或访问受限时可提供已有字幕文件，详见[导入指引](skills/wordtower/references/importing.md#只有视频链接时)。
 
 ## Claude Code 插件安装
@@ -73,3 +75,13 @@ python3 scripts/build.py --all
 在 `dist/` 仅生成通用 Skill 和 WorkBuddy 连接器两个 ZIP。业务脚本、领域文档和 Skill 路由共用一份源码，WorkBuddy 只适配凭证与 MCP 调用协议。构建不修改本机客户端配置，也不读取 Key。完整参数、版本与更新方式见[构建与发布](docs/clients.md#构建与发布)。
 
 Claude Code 使用插件市场安装，Codex 使用通用 Skill，无需专用 ZIP。两者的 MCP 配置示例保留在[客户端指引](docs/clients.md)中，需另行配置；Skill 默认仍使用网关。
+
+## 豆包工作：词塔 Plugin
+
+采用官方普通 Plugin 格式：配套 Skill、远程 MCP 和个人 API Key 凭据输入框。无需先开发 OAuth 网页；本地 Python 辅助能力保留，业务调用走 MCP。
+
+```sh
+python3 scripts/build.py --target doubao
+```
+
+生成 `dist/wordtower-doubao-0.1.0.zip`。已按官方静态凭据格式生成，仍待平台解析、真实客户端授权和联调，不等于已上架；不加入默认 `--all` 和 Release。创建顺序、运行条件及待验收项见[豆包接入说明](connectors/doubao/README.md)。

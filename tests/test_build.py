@@ -25,7 +25,7 @@ class BuildTests(unittest.TestCase):
 
     def test_archives_contain_only_manifest_sources_and_are_reproducible(self):
         with tempfile.TemporaryDirectory() as temporary:
-            for target in builder.TARGETS:
+            for target in builder.RELEASE_TARGETS:
                 with self.subTest(target=target):
                     output = Path(temporary) / (target + ".zip")
                     builder.build(target, output)

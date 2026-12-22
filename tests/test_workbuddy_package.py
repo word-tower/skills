@@ -26,9 +26,11 @@ class WorkBuddyPackageTests(unittest.TestCase):
         self.assertEqual(builder.build(package), "0.1.4")
         with zipfile.ZipFile(package) as archive:
             self.assertIn("skills/wordtower/scripts/rss.py", archive.namelist())
-            self.assertEqual(len(archive.namelist()), 20)
+            self.assertIn("skills/wordtower/scripts/youtube_subscription.py", archive.namelist())
+            self.assertEqual(len(archive.namelist()), 21)
             archive.extractall(self.directory)
         self.skill = self.directory / "skills/wordtower"
+        self.assertIn("用户明确要求导入 B 站视频", (self.skill / "SKILL.md").read_text(encoding="utf-8"))
 
     def run_script(self, name, *arguments):
         env = dict(os.environ, WORDTOWER_API_KEY="intentionally-invalid")
