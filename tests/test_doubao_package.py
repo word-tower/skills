@@ -27,7 +27,9 @@ class DoubaoPackageTests(unittest.TestCase):
         with zipfile.ZipFile(self.package) as archive:
             self.assertIn("skills/wordtower/scripts/rss.py", archive.namelist())
             self.assertIn("skills/wordtower/scripts/youtube_subscription.py", archive.namelist())
-            self.assertEqual(len(archive.namelist()), 21)
+            self.assertIn("skills/wordtower/scripts/bilibili_subscription.py", archive.namelist())
+            self.assertIn("skills/wordtower/scripts/xiaoyuzhou_subscription.py", archive.namelist())
+            self.assertEqual(len(archive.namelist()), 23)
             archive.extractall(self.directory)
         self.skill = self.directory / "skills/wordtower"
         self.assertIn("用户明确要求导入 B 站视频", (self.skill / "SKILL.md").read_text(encoding="utf-8"))

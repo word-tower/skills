@@ -23,11 +23,13 @@ class WorkBuddyPackageTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name)
         package = self.directory / "connector.zip"
-        self.assertEqual(builder.build(package), "0.1.5")
+        self.assertEqual(builder.build(package), "0.1.6")
         with zipfile.ZipFile(package) as archive:
             self.assertIn("skills/wordtower/scripts/rss.py", archive.namelist())
             self.assertIn("skills/wordtower/scripts/youtube_subscription.py", archive.namelist())
-            self.assertEqual(len(archive.namelist()), 21)
+            self.assertIn("skills/wordtower/scripts/bilibili_subscription.py", archive.namelist())
+            self.assertIn("skills/wordtower/scripts/xiaoyuzhou_subscription.py", archive.namelist())
+            self.assertEqual(len(archive.namelist()), 23)
             archive.extractall(self.directory)
         self.skill = self.directory / "skills/wordtower"
         self.assertIn("用户明确要求导入 B 站视频", (self.skill / "SKILL.md").read_text(encoding="utf-8"))

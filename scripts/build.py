@@ -16,7 +16,7 @@ SKILL_FILES = (
     "SKILL.md", "config.json", "references/protocol.md",
     "references/importing.md", "references/reading.md", "references/reading-companion.md",
     "references/epub-selection.md", "references/readpilot.md", "references/statistics.md",
-    "references/annotations.md", "scripts/request.py", "scripts/rss.py", "scripts/youtube_subscription.py", "scripts/export.py",
+    "references/annotations.md", "scripts/request.py", "scripts/rss.py", "scripts/youtube_subscription.py", "scripts/bilibili_subscription.py", "scripts/xiaoyuzhou_subscription.py", "scripts/export.py",
     "scripts/epub_select.py", "scripts/readpilot_validate.py", "scripts/youtube_subtitles.py",
 )
 RELEASE_TARGETS = ("skill", "workbuddy")
@@ -163,7 +163,7 @@ def doubao_entries():
         elif name.startswith("references/"):
             data = ("本包通过豆包词塔 Plugin 的 MCP 工具执行业务操作。本文中 api_name 与联网脚本示例按"
                     "[调用协议](protocol.md)转换；只用本地离线模式准备文件，不直接调用网关。\n\n").encode() + data
-        elif name in {"scripts/rss.py", "scripts/youtube_subscription.py"}:
+        elif name in {"scripts/rss.py", "scripts/youtube_subscription.py", "scripts/bilibili_subscription.py", "scripts/xiaoyuzhou_subscription.py"}:
             code = data.decode()
             marker = "    args = parser.parse_args()\n"
             if code.count(marker) != 1:

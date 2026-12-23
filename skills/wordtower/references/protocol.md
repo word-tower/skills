@@ -10,7 +10,9 @@
 
 首次用 /_list 查看已授权操作，用 /account/capabilities 查询有效 scopes、agent_limits、text_parse 余额和 import_usage。调用前以服务端返回的可用操作、授权及额度为准，不能按账号类型推断权限。
 
-B 站单视频使用 `/imports/bilibili`，用户明确指定导入时直接保存，按同步回执提示在手机 App 或 PC Web 转录，不走正文预览。对于文本、EPUB 和 YouTube 字幕课程，用户明确要求导入且具备权限时，先查询当前权限和额度，再预览并以服务端报价为准提交。输入、速率、并发、连接及导入次数限制均以最新回包为准，重置时间使用 import_usage.timezone 和 resets_at。App 和 Skill 共用解析额度，所有 Key 共用账号导入次数。
+小宇宙节目主页用 `/subscriptions/xiaoyuzhou/preview` 预览近期公开目录，沿用导入课程权限与 `/subscriptions/create`。保留回执中的近期公开集数和节目总数。
+
+B 站合集和多 P 订阅使用 /subscriptions/bilibili/preview 与 /subscriptions/create，沿用导入课程权限。B 站单视频使用 `/imports/bilibili`，用户明确指定导入时直接保存，按同步回执提示在手机 App 或 PC Web 转录，不走正文预览。对于文本、EPUB 和 YouTube 字幕课程，用户明确要求导入且具备权限时，先查询当前权限和额度，再预览并以服务端报价为准提交。输入、速率、并发、连接及导入次数限制均以最新回包为准，重置时间使用 import_usage.timezone 和 resets_at。App 和 Skill 共用解析额度，所有 Key 共用账号导入次数。
 
 响应 request_id/api_version/data/error/upgrade_info。失败 data=null，按 error.code 处理：
 

@@ -4,7 +4,7 @@
 
 <h1 align="center">词塔 WordTower Skills</h1>
 
-[词塔 Skill](skills/wordtower/SKILL.md) 可以从 EngCraft 推荐或直接通过公开 RSS、YouTube 频道和播放列表链接订阅（只保存目录，选集后才入课）、导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
+[词塔 Skill](skills/wordtower/SKILL.md) 可以从 EngCraft 推荐或直接通过公开 RSS、[小宇宙节目主页](skills/wordtower/references/importing.md#小宇宙订阅)、YouTube 频道和播放列表、[B 站合集和多 P 视频](skills/wordtower/references/importing.md#b-站订阅)链接订阅（只保存目录，选集后才入课）、导入文本、EPUB、YouTube 视频与带时间戳字幕，从最近保存的段落接着读，以及在授权后把讨论写回笔记或个人 ReadPilot 讲解。
 
 ## 快速开始
 
@@ -51,7 +51,7 @@ YouTube 导入可说「把这个 YouTube 视频和这份 VTT 字幕导入词塔�
 
 WorkBuddy 可使用带 API Key 输入表单的词塔 MCP 连接器，安装与连接方法见 [WorkBuddy 连接教程](connectors/workbuddy/README.md)。
 
-使用播客、YouTube 订阅或 B 站视频导入时，请开启「导入课程」权限。可用操作取决于当前连接和词塔服务端版本。
+使用播客、YouTube、B 站订阅或 B 站视频导入时，请开启「导入课程」权限。可用操作取决于当前连接和词塔服务端版本。
 
 [B 站单视频](skills/wordtower/references/importing.md#b-站单视频)支持直接保存为待转录课程，随后在手机 App 或 PC Web 选择视频并转录。
 
